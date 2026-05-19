@@ -1,0 +1,25 @@
+# 数据目录固定在 D 盘（勿使用 C 盘）
+# 首次启动前运行: .\scripts\setup-d-drive.ps1
+
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ecommerce-postgres
+    environment:
+      POSTGRES_DB: ecommerce_agent
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5432:5432"
+    volumes:
+      - D:/ecommerce-agent-data/postgres:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: ecommerce-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - D:/ecommerce-agent-data/redis:/data

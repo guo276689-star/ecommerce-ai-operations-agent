@@ -1,0 +1,48 @@
+# ----- 密钥与本地配置（切勿提交）-----
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+certs/
+
+# ----- 依赖与构建产物 -----
+node_modules/
+target/
+dist/
+build/
+*.jar
+!backend/pom.xml
+
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# ----- IDE / 编辑器 -----
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+
+# ----- 日志与系统 -----
+*.log
+logs/
+.DS_Store
+Thumbs.db
+
+# ----- 项目数据（若在仓库内则忽略；默认数据在 D 盘项目外）-----
+data/
+uploads/
+
+# ----- Cursor / 本地 AI 配置 -----
+.claude/
+
+# ----- 可选：前端锁文件争议（保留 package-lock 便于复现，不忽略）-----

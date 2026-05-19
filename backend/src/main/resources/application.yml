@@ -1,0 +1,96 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ecommerce-agent-backend
+  cache:
+    type: redis
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:ecommerce_agent}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres123}
+    driver-class-name: org.postgresql.Driver
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:25}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+springdoc:
+  swagger-ui:
+    path: /docs
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /api-docs
+  show-actuator: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+  health:
+    mail:
+      # 未启用邮件时跳过 SMTP 探测，避免 /actuator/health 误报 DOWN
+      enabled: ${app.mail.enabled:false}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:ecommerce-agent-jwt-secret-key-change-in-production-2024}
+    expiration-days: 7
+  admin:
+    bootstrap-enabled: ${ADMIN_BOOTSTRAP_ENABLED:true}
+    bootstrap-username: ${ADMIN_BOOTSTRAP_USERNAME:admin}
+    bootstrap-password: ${ADMIN_BOOTSTRAP_PASSWORD:Admin@12345}
+    bootstrap-sync-password: ${ADMIN_BOOTSTRAP_SYNC_PASSWORD:true}
+  upload-dir: ${UPLOAD_DIR:D:/ecommerce-agent-data/uploads}
+  ai-service-url: ${AI_SERVICE_URL:http://localhost:8000}
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    from: ${MAIL_FROM:noreply@ecommerce-agent.local}
+  demo-upgrade-enabled: ${DEMO_UPGRADE_ENABLED:true}
+  billing:
+    register-gift-credits: ${BILLING_REGISTER_GIFT_CREDITS:20}
+    mock-pay-enabled: ${BILLING_MOCK_PAY_ENABLED:true}
+    credit-costs:
+      analyze: 10
+      report: 15
+      agent_query: 25
+      agent_sql: 20
+      pdf_export: 5
+      compare_insight: ${BILLING_COMPARE_INSIGHT_COST:12}
+  wechat:
+    enabled: ${WECHAT_PAY_ENABLED:false}
+    app-id: ${WECHAT_APP_ID:}
+    mch-id: ${WECHAT_MCH_ID:}
+    api-v3-key: ${WECHAT_API_V3_KEY:}
+    merchant-serial-no: ${WECHAT_MERCHANT_SERIAL_NO:}
+    private-key-path: ${WECHAT_PRIVATE_KEY_PATH:}
+    notify-url: ${WECHAT_NOTIFY_URL:}
